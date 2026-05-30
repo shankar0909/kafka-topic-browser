@@ -1,0 +1,14 @@
+spring:
+  kafka:
+    bootstrap-servers:
+    security:
+      protocol: SASL_SSL
+    properties:
+      schema.registry.url:
+      basic.auth.credentials.source: USER_INFO
+      basic.auth.user.info: ":"
+      sasl.mechanism: PLAIN
+      sasl.jaas.config: org.apache.kafka.common.security.plain.PlainLoginModule required username="" password="";
+
+kafka-browser:
+  group-id-prefix: kafka-topic-browser-sdbx

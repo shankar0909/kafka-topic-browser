@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: kafka-topic-browser
+  thymeleaf:
+    cache: false
+  kafka:
+    consumer:
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+
+kafka-browser:
+  group-id-prefix: kafka-topic-browser
+  max-allowed-messages: 500
+  live-poll-ms: 1000
+  fetch-max-empty-polls: 2

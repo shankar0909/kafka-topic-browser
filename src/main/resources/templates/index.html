@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka Topic Browser</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page">
+    <section class="card">
+        <h1>Kafka Topic Browser</h1>
+        <p class="subtitle">Fetch existing records or capture only new records published after capture starts.</p>
+
+        <form id="browserForm" class="form">
+            <label>
+                Topic
+                <input id="topic" name="topic" type="text" placeholder="member-events" required>
+            </label>
+
+            <label>
+                Mode
+                <select id="mode" name="mode">
+                    <option value="FETCH_EXISTING">Fetch Existing Messages</option>
+                    <option value="LIVE_CAPTURE">Live Capture</option>
+                </select>
+            </label>
+
+            <label>
+                Max Messages
+                <input id="maxMessages" name="maxMessages" type="number" min="1" max="5000" value="100" required>
+            </label>
+
+            <div class="actions">
+                <button id="fetchButton" type="button">Fetch Messages</button>
+                <button id="startButton" type="button" class="hidden">Start Capture</button>
+                <button id="stopButton" type="button" class="secondary hidden">Stop Capture</button>
+                <button id="clearButton" type="button" class="secondary">Clear</button>
+            </div>
+        </form>
+
+        <div id="status" class="status">Ready.</div>
+    </section>
+
+    <section class="card results-card">
+        <div class="results-header">
+            <h2>Results</h2>
+            <span id="countBadge" class="badge">0 messages</span>
+        </div>
+        <div id="results" class="results empty">No messages loaded.</div>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
